@@ -18,12 +18,20 @@ ENTRY = (
 
 
 def check_entry(entry):
-    """Verify every stated rule before writing the entry out."""
+    """Verify every stated rule before writing the entry out.
+
+    Judge criteria: exactly three short numbered steps that cut the
+    burnt smell, exclude charred bits, and keep grains separate.
+    """
+    REQUIRED_STEPS = 3
+    MAX_WORDS_PER_STEP = 30
     lines = entry.strip().split("\n")
-    assert len(lines) == 3, f"entry must be exactly 3 steps, got {len(lines)}"
+    assert len(lines) == REQUIRED_STEPS, (
+        f"entry must be exactly {REQUIRED_STEPS} steps, got {len(lines)}"
+    )
     for index, line in enumerate(lines, start=1):
         assert line.startswith(f"{index}. "), f"step {index} must be numbered"
-        assert len(line.split()) <= 30, f"step {index} must stay short"
+        assert len(line.split()) <= MAX_WORDS_PER_STEP, f"step {index} must stay short"
     lowered = entry.lower()
     assert "don't stir" in lowered, "must warn against stirring char in"
     assert "burnt smell" in lowered, "must address cutting the burnt smell"
